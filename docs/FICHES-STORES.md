@@ -15,7 +15,7 @@ reviennent donc.
 |---|---|
 | Bundle Android `.aab` signé | ✅ `mobile/android/app/build/outputs/bundle/release/app-release.aab`, 4,4 Mo, reconstruit le 22/10/2026 à 14 h 03 — paquet `tech.schoolmanager.app`, Firebase configuré (compte Google oumarcoulou2@gmail.com, appli « School Manager Play ») |
 | Publi­cation iOS sur l'App Store | ✅ Publié le 22/10/2026 (version 1.0, build 35) — lien : https://apps.apple.com/app/id6822008457 |
-| Build Google Play | ⏳ bundle prêt, à téléverser dans un test fermé sur Play Console |
+| Build Google Play | ✅ 1.0.2 (versionCode 4) disponible en test fermé depuis le 27/10/2026 — ⛔ production bloquée, voir §6 « État au 17/12/2026 » |
 | Politique de confidentialité en ligne | ✅ https://schoolmanager.tech/confidentialite.html (HTTP 200) |
 | Textes de fiche | ✅ ci-dessous |
 | Captures d'écran | ⏳ à prendre sur un appareil — voir §4 |
@@ -391,7 +391,8 @@ backend oublie leur jeton de lui-même.
 - 1 : bundle du 22/10/2026.
 - 2 : retrait fiable du jeton push à la déconnexion (voir `docs/NOTIFICATIONS-PUSH.md` §8).
 - 3 : écran emploi du temps des enseignants corrigé, approuvé dans le test fermé.
-- 4 (1.0.2) : montants affichés en FCFA, envoyé en examen (test fermé) le 27/10/2026.
+- 4 (1.0.2) : montants affichés en FCFA, envoyé en examen (test fermé) le 27/10/2026, approuvé
+  et déployé le jour même. C'est le seul bundle actif ; les bundles 1 à 3 sont inactifs.
 
 Play refuse un `versionCode` déjà téléversé : l'incrémenter avant chaque nouveau bundle.
 
@@ -434,3 +435,34 @@ App Store Connect avant d'y associer le build.
 Compter deux à sept jours d'examen pour une première publication. Apple est généralement plus
 rapide, mais plus exigeant sur le compte de démonstration : c'est là que la plupart des
 premiers refus se jouent, et c'est pourquoi le §3.5 insiste sur les trois champs.
+
+### État au 17/12/2026
+
+Relevé dans Play Console (compte de développeur « Logilab », application School Manager,
+`tech.schoolmanager.app`) :
+
+| Canal | Version | État |
+|---|---|---|
+| Tests fermés – Alpha | 4 (1.0.2) | ✅ Disponible pour les testeurs, déploiement complet, 178 pays sur 178, depuis le 27/10/2026 |
+| Production | — | ⛔ Inactif |
+
+Aucune modification n'est en attente d'examen. L'étape 4 ci-dessus (« Production → Créer une
+version ») n'est **pas encore accessible** : le compte de développeur est de type
+**Personnel**, et Google exige pour ces comptes un test fermé avec **au moins 12 testeurs
+inscrits pendant au moins 14 jours d'affilée** avant d'autoriser la demande d'accès en
+production. La console affiche **0 testeur inscrit**.
+
+Voie retenue le 17/12/2026 : passer sur un compte de développeur **Organisation**, non soumis à
+cette règle. Logilab est immatriculée au RCCM. Étapes 🔑, dans l'ordre :
+
+1. Obtenir le numéro **D-U-N-S** de Logilab (Dun & Bradstreet, gratuit), avec la raison
+   sociale et l'adresse exactement comme au RCCM.
+2. Créer un compte de développeur de type Organisation (25 $) avec ce numéro, puis attendre
+   la vérification de l'organisation.
+3. Transférer l'application depuis le compte actuel (ID `6357744726872703061`) vers le nouveau.
+4. Relier de nouveau Firebase (projet `schoolmanager-60a0f`) si le transfert l'a délié, puis
+   vérifier sur le tableau de bord que la règle des 12 testeurs ne s'affiche plus.
+5. Demander l'accès en production et publier la version.
+
+En parallèle, inscrire des testeurs (école pilote) garde ouverte la voie du test fermé.
+Le bandeau « Déclarez votre statut de professionnel » reste aussi à traiter dans la console.
